@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Wild West Showdown</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="game-shell">
+      <section class="topbar" aria-label="Game status">
+        <div>
+          <p class="eyebrow">Wild West Showdown</p>
+          <h1>Clear the saloon.</h1>
+        </div>
+        <div class="stats" aria-live="polite">
+          <span>Score <strong id="score">0</strong></span>
+          <span>Kills <strong id="kills">0</strong></span>
+          <span>Streak <strong id="streak">0</strong></span>
+          <span>Base <strong id="bonus">+10</strong></span>
+          <span>Best Bonus <strong id="bestBonus">+0</strong></span>
+          <span>Best <strong id="best">0</strong></span>
+          <span>Time <strong id="time">60</strong></span>
+        </div>
+      </section>
+
+      <section id="stage" class="stage" aria-label="Wild West shooting game">
+        <div class="shade"></div>
+        <div id="enemyLayer" class="enemy-layer"></div>
+        <div id="shotFlash" class="shot-flash"></div>
+        <img id="gunCursor" class="gun-cursor" src="images/gun.png" alt="">
+        <audio id="saloonMusic" src="sounds/saloon_music.mp3" preload="auto" loop></audio>
+        <audio id="gunShotTemplate" src="sounds/gun-shot.mp3" preload="auto"></audio>
+        <audio id="dryFireTemplate" src="sounds/freesound_community-girl-laugh-6689.mp3" preload="auto"></audio>
+        <div id="overlay" class="overlay">
+          <div class="panel">
+            <p class="eyebrow">One-minute duel</p>
+            <h2 id="overlayTitle">Shoot the outlaws.</h2>
+            <p id="overlayText">Build a streak for bigger rewards. One missed shot cuts your streak in half.</p>
+            <button id="startButton" type="button">Start showdown</button>
+            <button id="recordsButton" class="secondary-button" type="button" hidden>Best scores</button>
+            <div id="recordsPanel" class="records-panel" hidden>
+              <dl>
+                <div>
+                  <dt>Best score</dt>
+                  <dd id="recordScore">0</dd>
+                </div>
+                <div>
+                  <dt>Best bonus</dt>
+                  <dd id="recordBonus">+0</dd>
+                </div>
+                <div>
+                  <dt>Best kills</dt>
+                  <dd id="recordKills">0</dd>
+                </div>
+                <div>
+                  <dt>Best streak</dt>
+                  <dd id="recordStreak">0</dd>
+                </div>
+              </dl>
+              <button id="resetRecordsButton" class="danger-button" type="button">Reset records</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="controls" aria-label="Links">
+        <a href="../index.html">Back to shelf</a>
+      </section>
+    </main>
+
+    <script src="game.js"></script>
+  </body>
+</html>
